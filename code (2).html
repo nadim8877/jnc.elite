@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#dfb7ff",
+                    "surface-bright": "#37393d",
+                    "primary-container": "#00f3ff",
+                    "secondary-fixed": "#f1daff",
+                    "on-error": "#690005",
+                    "outline-variant": "#3a494b",
+                    "surface-container-highest": "#323539",
+                    "inverse-on-surface": "#2e3134",
+                    "secondary-fixed-dim": "#dfb7ff",
+                    "tertiary": "#eeffce",
+                    "primary-fixed-dim": "#00dce6",
+                    "on-tertiary-fixed": "#121f00",
+                    "on-primary-container": "#006b71",
+                    "inverse-primary": "#00696f",
+                    "on-surface": "#e1e2e7",
+                    "on-tertiary-container": "#466b00",
+                    "error": "#ffb4ab",
+                    "surface": "#111417",
+                    "on-primary": "#00373a",
+                    "surface-dim": "#111417",
+                    "secondary-container": "#9d05ff",
+                    "on-surface-variant": "#b9cacb",
+                    "tertiary-fixed": "#a9f900",
+                    "surface-container-lowest": "#0c0e12",
+                    "primary": "#e3fdff",
+                    "on-background": "#e1e2e7",
+                    "on-secondary": "#4b007e",
+                    "surface-container-low": "#191c1f",
+                    "tertiary-container": "#a4f200",
+                    "background": "#111417",
+                    "surface-container-high": "#282a2e",
+                    "surface-container": "#1d2023",
+                    "primary-fixed": "#6ff6ff",
+                    "on-tertiary": "#223600",
+                    "surface-tint": "#00dce6",
+                    "outline": "#849495",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#94db00",
+                    "on-secondary-container": "#f7e6ff",
+                    "on-secondary-fixed-variant": "#6b00b0",
+                    "inverse-surface": "#e1e2e7",
+                    "on-secondary-fixed": "#2d004f",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#334f00",
+                    "on-primary-fixed": "#002022",
+                    "on-primary-fixed-variant": "#004f53",
+                    "surface-variant": "#323539"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "grid-columns": "12",
+                    "margin": "40px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(17, 20, 23, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        .scanline-overlay {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 243, 255, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+        .energy-pulse {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+        .holographic-glow {
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05), 0 0 30px rgba(157, 5, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Global Layout Shell -->
+<div class="min-h-screen flex flex-col relative">
+<!-- Grid Background Overlay -->
+<div class="fixed inset-0 pointer-events-none z-0 opacity-20" style="background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+<!-- TopNavBar Execution -->
+<nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border border-cyan-500/30 bg-slate-950/40 backdrop-blur-2xl flex justify-between items-center px-10 py-4 z-50 shadow-[0_0_30px_rgba(0,243,255,0.15)]">
+<div class="text-2xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">
+                JNC ELITE
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Hub</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Leaderboard</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Players</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Fan Zone</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Merch</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-1">
+<span class="material-symbols-outlined text-cyan-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-label-caps placeholder:text-slate-500 w-32" placeholder="Search Protocol..." type="text"/>
+</div>
+<button class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold bg-gradient-to-r from-cyan-400 to-violet-500 text-white px-6 py-2 rounded-full hover:scale-105 active:scale-95 transition-transform">
+                    LOGIN
+                </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 px-10 max-w-[1440px] mx-auto w-full relative z-10">
+<!-- Hero Title -->
+<header class="mb-16">
+<span class="font-label-caps text-primary-container mb-4 block">LEVEL: FANATIC</span>
+<h1 class="font-display-xl text-display-xl text-white">THE FAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">DIMENSION</span></h1>
+<div class="h-px w-32 bg-cyan-400 mt-4"></div>
+</header>
+<!-- News & Global Map Bento -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
+<!-- Latest Intel (News Feed) -->
+<section class="md:col-span-4 glass-card rounded-xl p-8 relative overflow-hidden group">
+<div class="scanline-overlay absolute inset-0 pointer-events-none"></div>
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline-md text-headline-md text-white">LATEST INTEL</h2>
+<span class="material-symbols-outlined text-cyan-400 animate-pulse">sensors</span>
+</div>
+<div class="space-y-6">
+<article class="border-l-2 border-cyan-400 pl-4 py-1 hover:bg-white/5 transition-colors">
+<span class="text-xs font-label-caps text-slate-500">14:20 GMT</span>
+<h3 class="font-bold text-on-surface">GRAND FINALS VENUE SECURED: NEO-TOKYO HUB</h3>
+</article>
+<article class="border-l-2 border-white/10 pl-4 py-1 hover:bg-white/5 transition-colors">
+<span class="text-xs font-label-caps text-slate-500">10:45 GMT</span>
+<h3 class="font-bold text-on-surface">LEGACY KIT 2.0 DROP IN 24 HOURS</h3>
+</article>
+<article class="border-l-2 border-white/10 pl-4 py-1 hover:bg-white/5 transition-colors">
+<span class="text-xs font-label-caps text-slate-500">08:12 GMT</span>
+<h3 class="font-bold text-on-surface">SPONSOR FEATURE: QUANTUM OPTICS</h3>
+</article>
+</div>
+</section>
+<!-- Global Fan Map -->
+<section class="md:col-span-8 glass-card rounded-xl p-0 relative overflow-hidden h-[400px]">
+<div class="absolute top-8 left-8 z-20">
+<h2 class="font-headline-md text-headline-md text-white">GLOBAL HUB NETWORK</h2>
+<div class="flex gap-4 mt-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-container energy-pulse"></div>
+<span class="text-xs font-label-caps text-on-surface-variant">42,069 ONLINE</span>
+</div>
+</div>
+</div>
+<img class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A dark, cinematic world map rendered in high-contrast cyan glowing outlines on a deep obsidian background. Strategic nodes and data points pulse with violet energy clusters across major global cities, representing a network of connected gamers. The lighting is moody and technical, with digital artifacts and scanlines giving it a holographic projection feel typical of a futuristic esports command center." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBAe7jV90mm8xeLMGqdLiGUFIIvZpshqUqW9gSv-M4mJYI0w0_Cglc3VtC42JyM_NXsRrubJMSyYu5oMHkuEDfAj6G-u84UE2s2Q3Y-Xdu9_yWe0wgiOjgjVZH0f8vGSuhRgqdQ8na_KXv1AyCj0-gkqBMKNyXN_6u5CbmqpcqW7NrQ9CLBOSiBNMtMRh91aN0-Lxc_RmssuJ-Hn_C10b_revnJq6nbqVfQ9XHQSW585iF11oe9dIDMnfpn5ICWWy_ml5a2M4M3iru"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+</section>
+</div>
+<!-- Fan Polls & Voting -->
+<section class="mb-16">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg text-white">FAN <span class="italic text-cyan-400">VOTING</span></h2>
+<div class="flex-grow h-px bg-white/10"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Player of the Match -->
+<div class="glass-card rounded-xl p-8 border-l-4 border-l-primary-container">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Player of the Match</h3>
+<p class="text-slate-400 text-sm">Match #442: APEX V. TITANS</p>
+</div>
+<span class="bg-primary-container text-on-primary-container font-label-caps px-3 py-1 rounded text-[10px] animate-pulse">LIVE VOTING</span>
+</div>
+<div class="space-y-4">
+<div class="group cursor-pointer">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-white">V. 'CYPHER' MORENO</span>
+<span class="text-cyan-400 font-label-caps">64%</span>
+</div>
+<div class="w-full bg-white/5 rounded-full h-3 overflow-hidden border border-white/10">
+<div class="bg-gradient-to-r from-cyan-400 to-violet-500 h-full w-[64%] shadow-[0_0_10px_rgba(0,243,255,0.5)]"></div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-slate-300">J. 'STRIKER' CHEN</span>
+<span class="text-slate-500 font-label-caps">21%</span>
+</div>
+<div class="w-full bg-white/5 rounded-full h-3 overflow-hidden border border-white/10">
+<div class="bg-slate-700 h-full w-[21%]"></div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-slate-300">MARCUS 'WALL' G.</span>
+<span class="text-slate-500 font-label-caps">15%</span>
+</div>
+<div class="w-full bg-white/5 rounded-full h-3 overflow-hidden border border-white/10">
+<div class="bg-slate-700 h-full w-[15%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 border border-cyan-400/30 text-cyan-400 font-label-caps py-3 rounded-lg hover:bg-cyan-400/10 transition-colors uppercase tracking-widest">Submit Vote Interface</button>
+</div>
+<!-- Prediction Poll -->
+<div class="glass-card rounded-xl p-8 border-r-4 border-r-secondary-container bg-secondary-container/5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Season Predictions</h3>
+<p class="text-slate-400 text-sm">Who takes the Obsidian Cup?</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-4 text-center rounded-lg hover:border-cyan-400 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-500 group-hover:text-cyan-400 mb-2">military_tech</span>
+<p class="text-white font-bold block">TEAM NOCTURNE</p>
+<span class="text-xs text-slate-500 font-label-caps">ODDS: 1.45</span>
+</div>
+<div class="glass-card p-4 text-center rounded-lg hover:border-cyan-400 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-500 group-hover:text-cyan-400 mb-2">military_tech</span>
+<p class="text-white font-bold block">NEON PULSE</p>
+<span class="text-xs text-slate-500 font-label-caps">ODDS: 2.10</span>
+</div>
+<div class="glass-card p-4 text-center rounded-lg hover:border-cyan-400 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-500 group-hover:text-cyan-400 mb-2">military_tech</span>
+<p class="text-white font-bold block">QUANTUM X</p>
+<span class="text-xs text-slate-500 font-label-caps">ODDS: 5.40</span>
+</div>
+<div class="glass-card p-4 text-center rounded-lg hover:border-cyan-400 transition-all group">
+<span class="material-symbols-outlined text-4xl text-slate-500 group-hover:text-cyan-400 mb-2">military_tech</span>
+<p class="text-white font-bold block">OMEGA ELITE</p>
+<span class="text-xs text-slate-500 font-label-caps">ODDS: 1.15</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Merchandise Gallery -->
+<section class="mb-32">
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="font-label-caps text-secondary">EXCLUSIVE ACCESS</span>
+<h2 class="font-headline-lg text-headline-lg text-white">MERCH <span class="text-cyan-400">DROP // 004</span></h2>
+</div>
+<a class="text-cyan-400 font-label-caps flex items-center gap-2 hover:translate-x-2 transition-transform" href="#">
+                        VIEW FULL ARMORY <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Merch Item 1 -->
+<div class="group relative">
+<div class="glass-card rounded-2xl overflow-hidden relative aspect-[3/4] transition-transform duration-500 group-hover:-translate-y-2">
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A professional-grade esports jersey displayed on a sleek, matte black athletic mannequin. The jersey features complex geometric patterns in shades of charcoal and deep midnight, with vibrant cyan bioluminescent piping running along the seams and a glowing violet JNC ELITE crest on the chest. The lighting is dramatic and focused, highlighting the technical synthetic fabric texture in a futuristic locker room setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDDKf2i314FA6rmESWJq4wG2byY6V4Wv2MEQeJF3VkYpDuXAA95McU-LjmM9WfhQoN53HHObYA7LKjZ3V5-Eg61LAboKtIj2GrH5sUJPowlUiFlhrEWrxMdoV3-_0Ye5jQ7LlFKlAUvA0UrIxn255K72E3r4LEllchMm0OL2umSKJJOT1c_zrNTrovKD6hZhOfiTyzbbhjTxIEwIkzLUbJroh2Z1TZJVWz6Gk4GMH4_9uhQxBvKghEl_6fWbOXOB5awZrL-zikqILt"/>
+<div class="absolute bottom-6 left-6 right-6 z-20">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs font-label-caps text-cyan-400 mb-1">PRO-ELITE SERIES</p>
+<h3 class="font-bold text-lg text-white">CORE JERSEY V3</h3>
+</div>
+<span class="text-white font-['Space_Grotesk'] font-bold">$89.00</span>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
+<button class="bg-white text-slate-950 font-label-caps px-6 py-3 rounded-full flex items-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+<span class="material-symbols-outlined">shopping_cart</span> QUICK ADD
+                                </button>
+</div>
+</div>
+</div>
+<!-- Merch Item 2 -->
+<div class="group relative">
+<div class="glass-card rounded-2xl overflow-hidden relative aspect-[3/4] transition-transform duration-500 group-hover:-translate-y-2">
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A premium black streetwear cap with a flat brim, featuring 3D embroidered holographic logos that shift color from cyan to violet depending on the angle. The hat is suspended in a minimalist glass display case with sharp, vertical light beams illuminating the intricate stitching. The overall aesthetic is clean, high-end, and technologically advanced, fitting for an elite esports brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1I2DsNG39iu1uIV9keIY3sd9Uc5dvTkyj8qxJ7zuXQNfZkCYSV-7uQ7ryOjalL0o9iCcGi82aejQv7W7Me3_lrKOo0fh2WneFNH2It0MQm4NDpmxOcsvEIYupZYVS5AQs_qM8dcPyNr9NZEy5c83HBasrLNzyhkWIJ2nlAQWCbIeMlDpPWZ-74NMDOxEMixslONuhrV4uP60jdeadbIl-2s2IZMFZKrhgcwbADHa_WWqbTh0AAShVDJ7K-KjVaWykbC9uIpwUwFFm"/>
+<div class="absolute bottom-6 left-6 right-6 z-20">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs font-label-caps text-cyan-400 mb-1">STREETWEAR</p>
+<h3 class="font-bold text-lg text-white">NEURAL CAP</h3>
+</div>
+<span class="text-white font-['Space_Grotesk'] font-bold">$45.00</span>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
+<button class="bg-white text-slate-950 font-label-caps px-6 py-3 rounded-full flex items-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+<span class="material-symbols-outlined">shopping_cart</span> QUICK ADD
+                                </button>
+</div>
+</div>
+</div>
+<!-- Merch Item 3 (Digital Collectible) -->
+<div class="group relative">
+<div class="glass-card rounded-2xl overflow-hidden relative aspect-[3/4] transition-transform duration-500 group-hover:-translate-y-2 holographic-glow">
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An ethereal digital collectible card featuring a 3D animated golden trophy rotating in a void of dark cosmic dust and cyan energy particles. The card itself has a translucent glass frame with moving data streams and cryptographic signatures visible along the edges. The visual style is premium crypto-art, utilizing deep blacks, shimmering golds, and vibrant neon cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwfCsQ6lwTfD1AnGEQw3he4C_gxU6_fWtE8xePk3375UJUjcJ5NzkxrqOG5_Qa6NI0gUo9ifQEHIwl2Or4Z9i67EkO5FEPALL9vbBssrFvd65x7C5QkfrZBna0pV3MBM0VRafonpMnIxASu_96pgeUZSG2h6gxv20xRSc1A6k2F3recjWWWNL1PQEYYbrnjoLLuktiqpOYAHKDSHHxz4H5znfznb-BySRU430zKlE_HilGeF6B8A1Y1v868uFRRNe0x3FmZrJMgF_S"/>
+<div class="absolute top-4 right-4 bg-primary-container/20 border border-primary-container text-primary-container text-[10px] font-label-caps px-2 py-1 rounded">NFT</div>
+<div class="absolute bottom-6 left-6 right-6 z-20">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs font-label-caps text-cyan-400 mb-1">DIGITAL ASSET</p>
+<h3 class="font-bold text-lg text-white">SEASON 1 CHAMPION</h3>
+</div>
+<span class="text-white font-['Space_Grotesk'] font-bold">0.05 ETH</span>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
+<button class="bg-white text-slate-950 font-label-caps px-6 py-3 rounded-full flex items-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+<span class="material-symbols-outlined">wallet</span> MINT NOW
+                                </button>
+</div>
+</div>
+</div>
+<!-- Merch Item 4 -->
+<div class="group relative">
+<div class="glass-card rounded-2xl overflow-hidden relative aspect-[3/4] transition-transform duration-500 group-hover:-translate-y-2">
+<div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist black tech-wear hoodie featuring a large, subtle embossed JNC logo on the back. The hoodie has reflective silver details and a specialized 'smart' sleeve pocket. The fabric looks heavy and premium with a slight technical sheen. Photographed in a high-contrast cinematic style with cool blue ambient lighting and sharp shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQJl2KtxTEuntucpG7Bz-mnKNC93d5uGSMYIwIs8Q94HvB9HD4dWSf5CZtZZHYzes5V5VhvZhlBSmSdVTwmSSfTxZgfK8G71gZm2O0IUbusW5Od9zm-YwBHLcBqYYi05MOQsDq3zrrD7S9rGTzc9ODV1YI-xn4-0rDmo4PdYqnvbOdK1n2u4n6K7RUeZ25SPvQDLFpzArp35Td1Ejfeadiz_9R9PHM9NgGRZ6wETPgs4Xf7ZckhDxqoXeKa4iz4ZecniGYoUnMMfus"/>
+<div class="absolute bottom-6 left-6 right-6 z-20">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-xs font-label-caps text-cyan-400 mb-1">LIMITED EDITION</p>
+<h3 class="font-bold text-lg text-white">STEALTH HOODIE</h3>
+</div>
+<span class="text-white font-['Space_Grotesk'] font-bold">$120.00</span>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
+<button class="bg-white text-slate-950 font-label-caps px-6 py-3 rounded-full flex items-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+<span class="material-symbols-outlined">shopping_cart</span> QUICK ADD
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Execution -->
+<footer class="w-full border-t border-cyan-900/50 bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8 relative z-10">
+<div class="text-lg font-bold text-slate-500">
+                JNC <span class="text-slate-700">ELITE</span>
+</div>
+<div class="flex gap-10">
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors opacity-80 hover:opacity-100" href="#">Sponsors</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors opacity-80 hover:opacity-100" href="#">Media Kit</a>
+</div>
+<div class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500">
+                © 2024 JNC ELITE. ENGINEERED FOR VICTORY.
+            </div>
+</footer>
+<!-- Floating Energy Node (Contextual FAB for Fan Zone) -->
+<button class="fixed bottom-10 right-10 w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center z-50 energy-pulse hover:scale-110 active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-white text-3xl group-hover:rotate-12 transition-transform">chat_bubble</span>
+<div class="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-slate-950">9+</div>
+</button>
+</div>
+</body></html>

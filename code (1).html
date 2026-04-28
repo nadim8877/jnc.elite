@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JNC ELITE | Live Leaderboard &amp; Stats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#dfb7ff",
+                        "surface-bright": "#37393d",
+                        "primary-container": "#00f3ff",
+                        "secondary-fixed": "#f1daff",
+                        "on-error": "#690005",
+                        "outline-variant": "#3a494b",
+                        "surface-container-highest": "#323539",
+                        "inverse-on-surface": "#2e3134",
+                        "secondary-fixed-dim": "#dfb7ff",
+                        "tertiary": "#eeffce",
+                        "primary-fixed-dim": "#00dce6",
+                        "on-tertiary-fixed": "#121f00",
+                        "on-primary-container": "#006b71",
+                        "inverse-primary": "#00696f",
+                        "on-surface": "#e1e2e7",
+                        "on-tertiary-container": "#466b00",
+                        "error": "#ffb4ab",
+                        "surface": "#111417",
+                        "on-primary": "#00373a",
+                        "surface-dim": "#111417",
+                        "secondary-container": "#9d05ff",
+                        "on-surface-variant": "#b9cacb",
+                        "tertiary-fixed": "#a9f900",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary": "#e3fdff",
+                        "on-background": "#e1e2e7",
+                        "on-secondary": "#4b007e",
+                        "surface-container-low": "#191c1f",
+                        "tertiary-container": "#a4f200",
+                        "background": "#111417",
+                        "surface-container-high": "#282a2e",
+                        "surface-container": "#1d2023",
+                        "primary-fixed": "#6ff6ff",
+                        "on-tertiary": "#223600",
+                        "surface-tint": "#00dce6",
+                        "outline": "#849495",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#94db00",
+                        "on-secondary-container": "#f7e6ff",
+                        "on-secondary-fixed-variant": "#6b00b0",
+                        "inverse-surface": "#e1e2e7",
+                        "on-secondary-fixed": "#2d004f",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#334f00",
+                        "on-primary-fixed": "#002022",
+                        "on-primary-fixed-variant": "#004f53",
+                        "surface-variant": "#323539"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "grid-columns": "12",
+                        "margin": "40px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(17, 20, 23, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.3), transparent);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 243, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .energy-pulse {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+        .grid-overlay {
+            background-image: radial-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen grid-overlay">
+
+    <!-- TopNavBar -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border border-cyan-500/30 bg-slate-950/40 backdrop-blur-2xl flex justify-between items-center px-10 py-4 z-50 shadow-[0_0_30px_rgba(0,243,255,0.15)]">
+        <div class="text-2xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500 font-display-xl">
+            JNC ELITE
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#" class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300">Hub</a>
+            <a href="#" class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1">Leaderboard</a>
+            <a href="#" class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300">Players</a>
+            <a href="#" class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300">Fan Zone</a>
+            <a href="#" class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300">Merch</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button class="bg-gradient-to-r from-cyan-400 to-violet-500 text-white font-bold px-6 py-2 rounded-full font-label-caps scale-95 active:scale-90 transition-transform">
+                LOGIN
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-margin max-w-container-max mx-auto">
+        <!-- Hero Stats Header -->
+        <header class="mb-16 flex flex-col md:flex-row justify-between items-end gap-8">
+            <div class="max-w-2xl">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="flex h-3 w-3 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+                    </span>
+                    <span class="text-tertiary font-label-caps uppercase tracking-widest">Live Global Rankings</span>
+                </div>
+                <h1 class="font-display-xl text-display-xl text-white mb-6">GLOBAL LEADERBOARD</h1>
+                <p class="text-on-surface-variant font-body-lg">Real-time performance analytics and holographic standings for the JNC Elite Season 4. Track your progression through the digital stadium's ultimate hierarchy.</p>
+            </div>
+            
+            <!-- Dynamic Filters -->
+            <div class="flex gap-4">
+                <button class="glass-card px-6 py-3 rounded-xl border border-cyan-500/20 text-cyan-400 font-label-caps flex items-center gap-2 hover:bg-cyan-500/10 transition-all">
+                    <span class="material-symbols-outlined text-sm">filter_list</span> ALL REGIONS
+                </button>
+                <button class="glass-card px-6 py-3 rounded-xl border border-cyan-500/20 text-cyan-400 font-label-caps flex items-center gap-2 hover:bg-cyan-500/10 transition-all">
+                    <span class="material-symbols-outlined text-sm">schedule</span> SEASON 4
+                </button>
+            </div>
+        </header>
+
+        <!-- Top Grid: MVP & Heatmap -->
+        <div class="grid grid-cols-12 gap-gutter mb-gutter">
+            <!-- MVP Spotlight -->
+            <div class="col-span-12 lg:col-span-5 glass-card rounded-2xl p-8 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-cyan-500/10 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start mb-12">
+                        <div>
+                            <span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded text-xs font-bold tracking-tighter mb-2 inline-block">CURRENT MVP</span>
+                            <h2 class="font-headline-lg text-white">X_PHANTOM_7</h2>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-primary-container font-display-xl text-5xl font-black italic">89</div>
+                            <div class="text-slate-500 font-label-caps">OVR RATING</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-8">
+                        <div class="w-1/2 aspect-square rounded-full border-4 border-cyan-400/30 overflow-hidden relative group-hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?q=80&w=800&auto=format&fit=crop" 
+                                 class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" 
+                                 data-alt="A professional e-sports player portrait in a futuristic cyberpunk studio. He wears a high-tech athletic jersey with glowing cyan circuitry patterns. The lighting is dramatic, with violet and cyan neon rim lights highlighting his silhouette against a dark, foggy background filled with holographic data displays. The overall aesthetic is professional, sharp, and intensely competitive."
+                            />
+                        </div>
+                        <div class="w-1/2 space-y-6">
+                            <div>
+                                <div class="text-slate-500 text-xs font-label-caps mb-1">GOALS PER MATCH</div>
+                                <div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-cyan-400 w-[92%] shadow-[0_0_10px_#00f3ff]"></div>
+                                </div>
+                                <div class="flex justify-between mt-1"><span class="text-cyan-400 text-xs font-bold">4.2</span></div>
+                            </div>
+                            <div>
+                                <div class="text-slate-500 text-xs font-label-caps mb-1">PASS ACCURACY</div>
+                                <div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-violet-500 w-[87%] shadow-[0_0_10px_#8b5cf6]"></div>
+                                </div>
+                                <div class="flex justify-between mt-1"><span class="text-violet-400 text-xs font-bold">87%</span></div>
+                            </div>
+                            <button class="w-full py-3 rounded-lg border border-cyan-400/50 text-cyan-400 font-bold hover:bg-cyan-400/10 transition-colors uppercase text-sm tracking-widest">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Heatmap -->
+            <div class="col-span-12 lg:col-span-7 glass-card rounded-2xl p-8 scanline">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h3 class="font-headline-md text-white">TOURNAMENT MOMENTUM</h3>
+                        <p class="text-slate-500 text-sm">Aggregated team performance over last 10 rounds</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest rounded text-xs text-slate-400">
+                            <span class="w-2 h-2 rounded-full bg-tertiary"></span> WIN
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest rounded text-xs text-slate-400">
+                            <span class="w-2 h-2 rounded-full bg-error"></span> LOSS
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-10 grid-rows-6 gap-2">
+                    <!-- Generating a synthetic heatmap -->
+                    <div class="col-span-1 h-12 rounded bg-tertiary/20 border border-tertiary/40"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/40 border border-tertiary/60"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/10 border border-tertiary/30"></div>
+                    <div class="col-span-1 h-12 rounded bg-error/40 border border-error/60"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/80 border border-tertiary/100 shadow-[0_0_10px_#eeffce]"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/40 border border-tertiary/60"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/60 border border-tertiary/80"></div>
+                    <div class="col-span-1 h-12 rounded bg-error/20 border border-error/40"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/90 border border-tertiary/100 shadow-[0_0_10px_#eeffce]"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/50 border border-tertiary/70"></div>
+                    
+                    <!-- More rows... (simplified for code length) -->
+                    <div class="col-span-1 h-12 rounded bg-tertiary/10 border border-tertiary/20"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/30 border border-tertiary/40"></div>
+                    <div class="col-span-1 h-12 rounded bg-error/60 border border-error/80 shadow-[0_0_10px_#ffb4ab]"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/20 border border-tertiary/30"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/40 border border-tertiary/50"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/10 border border-tertiary/20"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/20 border border-tertiary/30"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/60 border border-tertiary/70"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/20 border border-tertiary/30"></div>
+                    <div class="col-span-1 h-12 rounded bg-tertiary/40 border border-tertiary/50"></div>
+
+                    <div class="col-span-10 flex justify-between pt-4 text-[10px] text-slate-600 font-label-caps">
+                        <span>MATCH 1</span>
+                        <span>MATCH 5</span>
+                        <span>MATCH 10</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-8 border-t border-white/5 flex gap-12">
+                    <div>
+                        <div class="text-3xl font-black text-white">42.8%</div>
+                        <div class="text-[10px] text-slate-500 font-label-caps">AVG ATTACK PRESSURE</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-white">12.1s</div>
+                        <div class="text-[10px] text-slate-500 font-label-caps">RECOVERY DURATION</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black text-white">88%</div>
+                        <div class="text-[10px] text-slate-500 font-label-caps">CONVERSION RATIO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Points Table & Detail Stat Explorer -->
+        <div class="grid grid-cols-12 gap-gutter">
+            <!-- Points Table -->
+            <div class="col-span-12 lg:col-span-8 glass-card rounded-2xl overflow-hidden border-cyan-400/20">
+                <div class="p-8 border-b border-white/10 flex justify-between items-center">
+                    <h3 class="font-headline-md text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined text-cyan-400">table_rows</span> POINTS TABLE
+                    </h3>
+                    <div class="flex gap-4">
+                        <span class="text-xs font-label-caps text-slate-500 uppercase tracking-widest">Auto-updating...</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-high/50 text-slate-500 font-label-caps text-[10px] text-left uppercase tracking-widest">
+                                <th class="p-4 pl-8">Pos</th>
+                                <th class="p-4">Team</th>
+                                <th class="p-4">P</th>
+                                <th class="p-4">W</th>
+                                <th class="p-4">D</th>
+                                <th class="p-4">L</th>
+                                <th class="p-4">GF</th>
+                                <th class="p-4">GA</th>
+                                <th class="p-4">GD</th>
+                                <th class="p-4 pr-8 text-right">Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <!-- Rank 1 -->
+                            <tr class="group hover:bg-cyan-500/10 transition-colors bg-cyan-900/10">
+                                <td class="p-5 pl-8">
+                                    <span class="w-8 h-8 flex items-center justify-center rounded border border-cyan-400/50 text-cyan-400 font-black italic">01</span>
+                                </td>
+                                <td class="p-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl font-bold border border-cyan-400/20">⚡</div>
+                                        <span class="font-bold text-white uppercase tracking-tight">KINETIC DRAGONS</span>
+                                    </div>
+                                </td>
+                                <td class="p-5 text-slate-400">12</td>
+                                <td class="p-5 text-slate-400">9</td>
+                                <td class="p-5 text-slate-400">2</td>
+                                <td class="p-5 text-slate-400">1</td>
+                                <td class="p-5 text-slate-400">34</td>
+                                <td class="p-5 text-slate-400">12</td>
+                                <td class="p-5 text-tertiary font-bold">+22</td>
+                                <td class="p-5 pr-8 text-right font-display-xl text-2xl text-cyan-400 shadow-[0_0_15px_rgba(0,243,255,0.1)]">29</td>
+                            </tr>
+                            <!-- Rank 2 -->
+                            <tr class="group hover:bg-cyan-500/10 transition-colors">
+                                <td class="p-5 pl-8">
+                                    <span class="w-8 h-8 flex items-center justify-center rounded border border-slate-700 text-slate-500 font-black italic">02</span>
+                                </td>
+                                <td class="p-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl font-bold border border-slate-700">❄️</div>
+                                        <span class="font-bold text-white uppercase tracking-tight">FROST REVENANTS</span>
+                                    </div>
+                                </td>
+                                <td class="p-5 text-slate-400">12</td>
+                                <td class="p-5 text-slate-400">8</td>
+                                <td class="p-5 text-slate-400">3</td>
+                                <td class="p-5 text-slate-400">1</td>
+                                <td class="p-5 text-slate-400">29</td>
+                                <td class="p-5 text-slate-400">15</td>
+                                <td class="p-5 text-tertiary font-bold">+14</td>
+                                <td class="p-5 pr-8 text-right font-display-xl text-2xl text-white">27</td>
+                            </tr>
+                            <!-- Rank 3 -->
+                            <tr class="group hover:bg-cyan-500/10 transition-colors">
+                                <td class="p-5 pl-8">
+                                    <span class="w-8 h-8 flex items-center justify-center rounded border border-slate-700 text-slate-500 font-black italic">03</span>
+                                </td>
+                                <td class="p-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl font-bold border border-slate-700">💠</div>
+                                        <span class="font-bold text-white uppercase tracking-tight">NEON VANGUARD</span>
+                                    </div>
+                                </td>
+                                <td class="p-5 text-slate-400">12</td>
+                                <td class="p-5 text-slate-400">7</td>
+                                <td class="p-5 text-slate-400">4</td>
+                                <td class="p-5 text-slate-400">1</td>
+                                <td class="p-5 text-slate-400">22</td>
+                                <td class="p-5 text-slate-400">10</td>
+                                <td class="p-5 text-tertiary font-bold">+12</td>
+                                <td class="p-5 pr-8 text-right font-display-xl text-2xl text-white">25</td>
+                            </tr>
+                             <!-- Rank 4 -->
+                             <tr class="group hover:bg-cyan-500/10 transition-colors">
+                                <td class="p-5 pl-8">
+                                    <span class="w-8 h-8 flex items-center justify-center rounded border border-slate-700 text-slate-500 font-black italic">04</span>
+                                </td>
+                                <td class="p-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-xl font-bold border border-slate-700">🔥</div>
+                                        <span class="font-bold text-white uppercase tracking-tight">EMBER TITANS</span>
+                                    </div>
+                                </td>
+                                <td class="p-5 text-slate-400">12</td>
+                                <td class="p-5 text-slate-400">6</td>
+                                <td class="p-5 text-slate-400">2</td>
+                                <td class="p-5 text-slate-400">4</td>
+                                <td class="p-5 text-slate-400">18</td>
+                                <td class="p-5 text-slate-400">20</td>
+                                <td class="p-5 text-error font-bold">-2</td>
+                                <td class="p-5 pr-8 text-right font-display-xl text-2xl text-white">20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Detailed Stat Explorer -->
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+                <div class="glass-card rounded-2xl p-8 flex-1">
+                    <h3 class="font-headline-md text-white mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-violet-400">analytics</span> STAT EXPLORER
+                    </h3>
+                    
+                    <div class="relative mb-8">
+                        <input type="text" placeholder="Search parameters..." class="w-full bg-surface-container-low border-b-2 border-slate-700 focus:border-cyan-400 focus:ring-0 text-white placeholder:text-slate-600 transition-all py-3 px-4 rounded-t-lg">
+                        <span class="material-symbols-outlined absolute right-4 top-3 text-slate-600">search</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 rounded-xl border border-white/5 hover:border-cyan-400/30 transition-all cursor-pointer bg-surface-container/30 group">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-cyan-400 bg-cyan-400/10 p-2 rounded">sports_soccer</span>
+                                <div>
+                                    <div class="text-sm font-bold text-white group-hover:text-cyan-400 transition-colors">GOALS PER MATCH</div>
+                                    <div class="text-[10px] text-slate-500 font-label-caps">LEAGUE AVG: 2.8</div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600">chevron_right</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-4 rounded-xl border border-white/5 hover:border-cyan-400/30 transition-all cursor-pointer bg-surface-container/30 group">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-violet-400 bg-violet-400/10 p-2 rounded">stadium</span>
+                                <div>
+                                    <div class="text-sm font-bold text-white group-hover:text-violet-400 transition-colors">POSSESSION AVG</div>
+                                    <div class="text-[10px] text-slate-500 font-label-caps">LEAGUE AVG: 50%</div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600">chevron_right</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-4 rounded-xl border border-white/5 hover:border-cyan-400/30 transition-all cursor-pointer bg-surface-container/30 group">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-2 rounded">bolt</span>
+                                <div>
+                                    <div class="text-sm font-bold text-white group-hover:text-tertiary transition-colors">PASS COMPLETION</div>
+                                    <div class="text-[10px] text-slate-500 font-label-caps">LEAGUE AVG: 82.4%</div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600">chevron_right</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-4 rounded-xl border border-white/5 hover:border-cyan-400/30 transition-all cursor-pointer bg-surface-container/30 group">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-primary-container bg-primary-container/10 p-2 rounded">ads_click</span>
+                                <div>
+                                    <div class="text-sm font-bold text-white group-hover:text-primary-container transition-colors">CONVERSION RATE</div>
+                                    <div class="text-[10px] text-slate-500 font-label-caps">LEAGUE AVG: 14%</div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-600">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-cyan-900/20 to-violet-900/20 border-cyan-400/20">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-label-caps text-cyan-400">PRO FEATURE</span>
+                        <span class="material-symbols-outlined text-cyan-400" data-weight="fill">verified</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 leading-tight">PREDICTIVE ANALYTICS UNLOCKED</h4>
+                    <p class="text-xs text-slate-400 mb-6 leading-relaxed">Leverage our AI engine to simulate upcoming match results based on current form and historical performance data.</p>
+                    <button class="w-full py-3 bg-cyan-400 text-on-primary-container font-black text-xs tracking-widest rounded-lg uppercase">Upgrade to Elite</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-cyan-900/50 bg-slate-950 flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none grid-overlay"></div>
+        <div class="relative z-10">
+            <div class="text-lg font-bold text-slate-500 mb-2 font-display-xl tracking-tighter">JNC ELITE</div>
+            <p class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 uppercase">© 2024 JNC ELITE. ENGINEERED FOR VICTORY.</p>
+        </div>
+        
+        <div class="flex gap-10 relative z-10">
+            <a href="#" class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors uppercase">Terms of Service</a>
+            <a href="#" class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors uppercase">Privacy Protocol</a>
+            <a href="#" class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors uppercase">Sponsors</a>
+            <a href="#" class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors uppercase">Media Kit</a>
+        </div>
+
+        <div class="flex gap-4 relative z-10">
+            <div class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-cyan-400/50 transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-sm">public</span>
+            </div>
+            <div class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-cyan-400/50 transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-sm">alternate_email</span>
+            </div>
+            <div class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-cyan-400/50 transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-sm">monitoring</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html></style></head><body></body></html>

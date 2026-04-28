@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      background-color: #111417;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: #e1e2e7;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 20, 23, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 243, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    }
+    .energy-border {
+      position: relative;
+    }
+    .energy-border::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.4), transparent);
+      z-index: -1;
+      border-radius: inherit;
+    }
+    .holographic-glow {
+      filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.4));
+    }
+    .scanline {
+      width: 100%;
+      height: 2px;
+      background: rgba(0, 243, 255, 0.2);
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary": "#dfb7ff",
+                  "surface-bright": "#37393d",
+                  "primary-container": "#00f3ff",
+                  "secondary-fixed": "#f1daff",
+                  "on-error": "#690005",
+                  "outline-variant": "#3a494b",
+                  "surface-container-highest": "#323539",
+                  "inverse-on-surface": "#2e3134",
+                  "secondary-fixed-dim": "#dfb7ff",
+                  "tertiary": "#eeffce",
+                  "primary-fixed-dim": "#00dce6",
+                  "on-tertiary-fixed": "#121f00",
+                  "on-primary-container": "#006b71",
+                  "inverse-primary": "#00696f",
+                  "on-surface": "#e1e2e7",
+                  "on-tertiary-container": "#466b00",
+                  "error": "#ffb4ab",
+                  "surface": "#111417",
+                  "on-primary": "#00373a",
+                  "surface-dim": "#111417",
+                  "secondary-container": "#9d05ff",
+                  "on-surface-variant": "#b9cacb",
+                  "tertiary-fixed": "#a9f900",
+                  "surface-container-lowest": "#0c0e12",
+                  "primary": "#e3fdff",
+                  "on-background": "#e1e2e7",
+                  "on-secondary": "#4b007e",
+                  "surface-container-low": "#191c1f",
+                  "tertiary-container": "#a4f200",
+                  "background": "#111417",
+                  "surface-container-high": "#282a2e",
+                  "surface-container": "#1d2023",
+                  "primary-fixed": "#6ff6ff",
+                  "on-tertiary": "#223600",
+                  "surface-tint": "#00dce6",
+                  "outline": "#849495",
+                  "on-error-container": "#ffdad6",
+                  "tertiary-fixed-dim": "#94db00",
+                  "on-secondary-container": "#f7e6ff",
+                  "on-secondary-fixed-variant": "#6b00b0",
+                  "inverse-surface": "#e1e2e7",
+                  "on-secondary-fixed": "#2d004f",
+                  "error-container": "#93000a",
+                  "on-tertiary-fixed-variant": "#334f00",
+                  "on-primary-fixed": "#002022",
+                  "on-primary-fixed-variant": "#004f53",
+                  "surface-variant": "#323539"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "display-xl": ["Space Grotesk"],
+                  "body-md": ["Inter"],
+                  "label-caps": ["Space Grotesk"],
+                  "headline-md": ["Space Grotesk"],
+                  "headline-lg": ["Space Grotesk"],
+                  "body-lg": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell -->
+<header class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border border-cyan-500/30 bg-slate-950/40 backdrop-blur-2xl z-50 flex justify-between items-center px-10 py-4 shadow-[0_0_30px_rgba(0,243,255,0.15)]">
+<div class="text-2xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500 font-['Space_Grotesk']">
+      JNC ELITE
+    </div>
+<nav class="hidden md:flex gap-8">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Hub</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Leaderboard</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Players</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Fan Zone</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-slate-400 hover:text-cyan-200 transition-all duration-300" href="#">Merch</a>
+</nav>
+<button class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold bg-primary-container text-on-primary-container px-6 py-2 rounded-full hover:scale-105 transition-transform">
+      LOGIN
+    </button>
+</header>
+<main class="pt-32 pb-20 px-margin max-w-7xl mx-auto space-y-24">
+<!-- Player Hero Section (Interactive Card) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-5 relative group">
+<div class="absolute -inset-4 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 rounded-3xl blur-2xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+<div class="glass-card p-1 rounded-3xl overflow-hidden energy-border relative">
+<div class="scanline opacity-30"></div>
+<img class="w-full h-[600px] object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700" data-alt="A cinematic high-fidelity 3D portrait of a professional e-sports athlete wearing a glowing futuristic jersey. The lighting is intense with cyan and violet rim lights highlighting the player's focused expression. The background is a dark obsidian stadium with digital holographic data overlays and particles floating in the air, creating a premium glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAia4PMAXCHXMEst9NQaXM57kI6X3M3-kIMjQDUdxcG2YJO_NY5VsLgCeib6eMqaGoJDSA7R9ghAEI53knSUNJIpqLLI9MnHzt8i0A0LRb3iGoR0C0rPU2kjeAvdSdQGRpILRGBDwfdkh9jE122HhSLG0KkKKYAMd4r4spUDdYb1_llQ481hRD-uX9fFW3nw28zq8DA6qQsfnwpZUVpJFr4zrhXmNwqyAqwCuaURxxZU6y-OzU8MHqQp4e8KHbBwoOhiVLdWjppqr09"/>
+<div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent">
+<div class="flex items-center gap-4 mb-2">
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary-fixed"></span>
+</span>
+<span class="text-tertiary-fixed font-display-xl text-label-caps uppercase">LIVE IN TRAINING</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-primary uppercase">KAI "NEON" ZHOU</h1>
+<p class="text-slate-400 font-body-lg">MIDFIELD MAESTRO | APEX VANGUARD TEAM</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 space-y-8">
+<div class="grid grid-cols-2 gap-6">
+<div class="glass-card p-8 rounded-2xl border-l-4 border-l-primary-container">
+<span class="font-label-caps text-on-surface-variant">SEASON GOALS</span>
+<div class="text-5xl font-display-xl text-primary mt-2">142</div>
+<div class="w-full bg-surface-container-high h-1 mt-4 overflow-hidden rounded-full">
+<div class="bg-primary-container h-full w-[85%]"></div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl border-l-4 border-l-secondary">
+<span class="font-label-caps text-on-surface-variant">ASSISTS</span>
+<div class="text-5xl font-display-xl text-secondary mt-2">89</div>
+<div class="w-full bg-surface-container-high h-1 mt-4 overflow-hidden rounded-full">
+<div class="bg-secondary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl border-l-4 border-l-tertiary-fixed">
+<span class="font-label-caps text-on-surface-variant">MVP AWARDS</span>
+<div class="text-5xl font-display-xl text-tertiary-fixed mt-2">12</div>
+<div class="w-full bg-surface-container-high h-1 mt-4 overflow-hidden rounded-full">
+<div class="bg-tertiary-fixed h-full w-[40%]"></div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl border-l-4 border-l-error">
+<span class="font-label-caps text-on-surface-variant">WIN RATE</span>
+<div class="text-5xl font-display-xl text-error mt-2">78%</div>
+<div class="w-full bg-surface-container-high h-1 mt-4 overflow-hidden rounded-full">
+<div class="bg-error h-full w-[78%]"></div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="font-headline-md text-primary-fixed uppercase tracking-widest">Global Ranking</h3>
+<div class="flex items-center gap-6 glass-card px-8 py-6 rounded-full">
+<span class="font-display-xl text-display-xl opacity-20">#04</span>
+<div class="h-10 w-[2px] bg-outline-variant"></div>
+<div class="flex-1">
+<p class="font-label-caps text-slate-500">EUROPEAN CIRCUIT</p>
+<p class="font-body-lg font-bold">TOP 0.1% GLOBALLY</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed text-4xl">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Highlight Reel Section -->
+<section class="space-y-8">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-primary uppercase">Highlight Reel</h2>
+<p class="text-on-surface-variant">Top performance clips from the last 24 hours</p>
+</div>
+<div class="flex gap-4">
+<button class="p-3 rounded-full border border-outline-variant hover:border-primary-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-3 rounded-full border border-outline-variant hover:border-primary-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="group relative rounded-2xl overflow-hidden glass-card aspect-video energy-border">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" data-alt="High-action wide shot of a futuristic e-football stadium filled with neon lights and holographic advertisements. A digital energy wave pulses through the pitch as a virtual player scores a goal. The scene is rendered in high-contrast obsidian and cyan, capturing the intense momentum of professional esports competition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApXrjX8bg5PGtCfZdoEOg_IhlfrGYfgJOF6vezbKoqbwRQxZwqDhduuUq5DgO2eEfZjSntBhRLfpewBd3GdIBFc-6aql8LFnjHtYdYSy7qvKXjAdYX-e108XJYTZ6-2QTOgME28XYT4muZjkxNNPvdbnw9fl4SDlG1jqFD-328YjqEidveGR3LO6RC0K1sFCH3JCqVLx5zTmdCp8hXeOWEPXWtNrZr04-Ux0lD38w-Lgtu987rUlTcm38-uHGQMx2YRlltVFB52Xan"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="h-16 w-16 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center backdrop-blur-md group-hover:scale-125 transition-transform">
+<span class="material-symbols-outlined text-primary-container fill-current" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps bg-black/80 px-2 py-1 rounded text-[10px]">ULTRA GOAL</span>
+</div>
+</div>
+<div class="group relative rounded-2xl overflow-hidden glass-card aspect-video border border-white/5">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" data-alt="A close-up view of a high-tech gaming peripheral setup with glowing mechanical keyboards and professional controllers. The ambient lighting is a moody mix of violet and midnight blue. In the background, out-of-focus digital screens show complex tournament bracket statistics, evoking a sense of high-performance technical mastery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHOVVw27lpWLwtone9xBEGeBTF3tyZBZ_qfZQaq-0dB60n64Td24jms_FcUh1V2-CRoIZ0Jvy-18c_UFgib-QknNLDDpPwc0hHz_UNXRRqfNNAh0iQComnRN9LmMmUOXx0Ys5LcDQcWB60qUw7xkZD74-bA9KjPgSRsDHrNuNkvoA0GQAhkG-d9rcIG3DfvHws7uAaeok7RBjFXbUlfsTO9Ol0x0Kv1QqBmiyVMEe4r175ujhz5xcvxHtb3b-g2itA6T4AY7s2sRsO"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="h-16 w-16 rounded-full bg-secondary/20 border border-secondary flex items-center justify-center backdrop-blur-md group-hover:scale-125 transition-transform">
+<span class="material-symbols-outlined text-secondary fill-current" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps bg-black/80 px-2 py-1 rounded text-[10px]">DRIBBLE KING</span>
+</div>
+</div>
+<div class="group relative rounded-2xl overflow-hidden glass-card aspect-video border border-white/5">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" data-alt="An expansive panoramic view of a massive digital esports arena where a futuristic soccer match is being played. The stadium is glowing with electric blue and sharp violet lasers that cut through the dark obsidian atmosphere. The aesthetic is clean, professional, and sophisticated, typical of elite sports broadcasting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzbTeAfHJJKPJQPV1SHzr0Cjox85P7MLBCtlCre5hgThVRhIekoF08qE7rMwK7dB4WnNcHqxj-NU6M1DNgatl01mlBAlmYztt37NSxYzV07EAh00lVk3OZwf3d4N57b2bQ2cuPpvfWMPfcQhEEuGXAoD7NivDnn-pWy4RUHFGTbGT64jp7Xbfv12lqddcBFKFCaW6d29Kvi9xGtVmlE7k2Uryj95_eNRFGz6wZ48K3jL8FCZulVOVXajf3ShsSri8X7yhyz8EqV0th"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="h-16 w-16 rounded-full bg-tertiary-fixed/20 border border-tertiary-fixed flex items-center justify-center backdrop-blur-md group-hover:scale-125 transition-transform">
+<span class="material-symbols-outlined text-tertiary-fixed fill-current" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps bg-black/80 px-2 py-1 rounded text-[10px]">SAVAGE DEFENSE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Buzz & Achievements -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Tournament Buzz (Social Feed) -->
+<div class="lg:col-span-8 space-y-6">
+<h2 class="font-headline-md text-primary-fixed uppercase tracking-widest flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400">cell_tower</span>
+          Tournament Buzz
+        </h2>
+<div class="space-y-4">
+<!-- Post 1 -->
+<div class="glass-card p-6 rounded-2xl border border-white/5 hover:border-cyan-500/40 transition-colors">
+<div class="flex gap-4">
+<div class="h-12 w-12 rounded-full border-2 border-cyan-500 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="A close up portrait of a young professional esports player with digital tattoos on their neck. The lighting is cold with blue and white highlights. The image is crisp, modern, and stylized as a profile avatar for a futuristic social platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZk4rSoVAY1rW1y74rnWwzgOEecAmr0Gx76JK-K3GphRQLQhL2BujX0vwjnVpkbvWe-NBgL-eNtRxlxRIlKyqbu4CFxTasOcwe8zbbwiTBu_v77UorJ0XE2dr5WANARCAm-fnVpMShGUPsAyYpFVCDkLS18oDFRG_yMrEs-Bzjrk3mkB0lZOK9AOlvEa67oo143hfeMsl3HqEIYSpyRW5N4pjkos7-8nTBPVCrveJSQYDvmwbTzAxja2X6iYmoUa8IMo7DMM-WmGoH"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-primary">Nexus_Commander</h4>
+<span class="text-xs text-slate-500">2m ago</span>
+</div>
+<p class="text-slate-300">That last triple-cross from <span class="text-cyan-400">@NeonZhou</span> was absolutely legendary. Haven't seen that since the 2023 Grand Finals. #JNCELITE #ProLeagues</p>
+<div class="flex gap-6 pt-2">
+<button class="flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> 1.2k
+                  </button>
+<button class="flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined text-sm">rebase_edit</span> 450
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="glass-card p-6 rounded-2xl border border-white/5 hover:border-violet-500/40 transition-colors">
+<div class="flex gap-4">
+<div class="h-12 w-12 rounded-full border-2 border-violet-500 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="A portrait of a female esports fan with glowing neon eyeliner and futuristic tech-wear accessories. The background is a soft blur of digital stadium lights in pink and cyan. The mood is energetic and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn67PfWWjp2dVhWZmMpaq9rveVWxCvpU8DwNkwfBkf9aVVXvfyVi8g80lH8Zs3LRHiwwdq4lwBMydAaR2Waa1m0N69fb-18yc95ulsGV8ppnubkOJfDMXFUn9xFjTx5vNrVhUJw_MbsadxNRxQZMF0FnK-HchNqQRqti51gbciw87n715EVqWg78lwMDnqjTnyqyeWZ9X8mkv41-ObPSwSUtLIHxZccav4SMqQaZDoLQ0ohj2P6mi0Qfr9fq_PsS0UFs-zN3smqqhm"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-center">
+<h4 class="font-bold text-primary">Volt_Girl_01</h4>
+<span class="text-xs text-slate-500">15m ago</span>
+</div>
+<p class="text-slate-300">Apex Vanguard is looking unstoppable this session. The team synergy is purely telepathic at this point. ⚡️⚡️⚡️</p>
+<div class="flex gap-6 pt-2">
+<button class="flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> 892
+                  </button>
+<button class="flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined text-sm">rebase_edit</span> 120
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Achievements -->
+<div class="lg:col-span-4 space-y-6">
+<h2 class="font-headline-md text-primary-fixed uppercase tracking-widest flex items-center gap-3">
+<span class="material-symbols-outlined text-violet-400">workspace_premium</span>
+          Hall of Valor
+        </h2>
+<div class="glass-card p-8 rounded-2xl space-y-8 h-full bg-gradient-to-br from-slate-900 to-slate-950">
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container/20 blur-xl group-hover:bg-primary-container/40 transition-all rounded-full"></div>
+<span class="material-symbols-outlined text-7xl text-primary-container relative" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+<div>
+<p class="font-display-xl text-headline-md text-primary uppercase">Grand Titan</p>
+<p class="font-label-caps text-on-surface-variant">S-TIER TOURNAMENT WINNER</p>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer">
+<div class="absolute inset-0 bg-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"></div>
+<span class="material-symbols-outlined text-3xl text-cyan-400" title="Precision Master">target</span>
+</div>
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer">
+<div class="absolute inset-0 bg-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"></div>
+<span class="material-symbols-outlined text-3xl text-violet-400" title="Speed Demon">bolt</span>
+</div>
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer">
+<div class="absolute inset-0 bg-tertiary-fixed/10 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl"></div>
+<span class="material-symbols-outlined text-3xl text-tertiary-fixed" title="Unstoppable">shield</span>
+</div>
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer opacity-40">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer opacity-40">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<div class="aspect-square glass-card rounded-xl flex items-center justify-center group relative cursor-pointer opacity-40">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+</div>
+<div class="pt-6 border-t border-white/5">
+<h4 class="font-label-caps text-slate-500 mb-4">RECENT GEAR UNLOCKS</h4>
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded border border-cyan-500/30 bg-cyan-500/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-cyan-400 text-xl">apparel</span>
+</div>
+<div class="h-10 w-10 rounded border border-violet-500/30 bg-violet-500/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-violet-400 text-xl">sports_soccer</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full border-t border-cyan-900/50 bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 gap-8 max-w-7xl mx-auto">
+<div class="text-lg font-bold text-slate-500 font-['Space_Grotesk']">
+        JNC ELITE
+      </div>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors" href="#">Terms of Service</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors" href="#">Privacy Protocol</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors" href="#">Sponsors</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 hover:text-cyan-300 transition-colors" href="#">Media Kit</a>
+</div>
+<div class="font-['Space_Grotesk'] text-xs tracking-tight text-slate-500 opacity-80">
+        © 2024 JNC ELITE. ENGINEERED FOR VICTORY.
+      </div>
+</div>
+</footer>
+</body></html>
